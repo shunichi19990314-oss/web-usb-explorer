@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WebUSB Explorer — inspect USB devices in the browser</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <h1>WebUSB Explorer</h1>
+  <p class="tagline">Inspect USB devices, descriptors and endpoints — right in the browser, no install needed.</p>
+</header>
+<main>
+  <section class="card">
+    <h2>Devices</h2>
+    <div class="row">
+      <button id="btn-connect">Connect USB device…</button>
+      <button id="btn-simulator">Add simulator device</button>
+      <button id="btn-refresh" class="secondary">Refresh</button>
+    </div>
+    <ul id="device-list" class="device-list"></ul>
+    <p class="muted">WebUSB needs Chrome or Edge, a secure context (https or localhost), and a user gesture to pick a device. No hardware? Use the simulator.</p>
+  </section>
+
+  <section class="card">
+    <h2>Descriptors</h2>
+    <div id="device-detail"><p class="muted">Select a device to inspect its descriptors.</p></div>
+    <div class="row">
+      <button id="btn-export-json" class="secondary">Export JSON</button>
+      <button id="btn-export-csv" class="secondary">Export CSV</button>
+    </div>
+  </section>
+
+  <section class="card" id="transfer-panel" hidden>
+    <h2>Transfer test</h2>
+    <div class="row">
+      <button id="btn-open">Open device</button>
+      <button id="btn-close" class="secondary">Close device</button>
+    </div>
+    <div class="form-grid">
+      <label>Direction
+        <select id="transfer-direction">
+          <option value="out">OUT (host → device)</option>
+          <option value="in">IN (device → host)</option>
+        </select>
+      </label>
+      <label>Endpoint number
+        <input id="transfer-endpoint" type="number" min="0" max="15" value="1">
+      </label>
+      <label class="wide">Data (hex, e.g. <code>01 0a ff</code>)
+        <input id="transfer-data" type="text" value="01 02 03" spellcheck="false">
+      </label>
+    </div>
+    <button id="btn-transfer">Send transfer</button>
+    <p class="muted">Claiming interface 0 and selecting configuration 1 is automatic on open. Some devices need a specific interface — that is on the roadmap.</p>
+  </section>
+
+  <section class="card">
+    <h2>Log</h2>
+    <div id="log" class="log" aria-live="polite"></div>
+    <button id="btn-clear-log" class="secondary">Clear log</button>
+  </section>
+</main>
+<footer>
+  <p>WebUSB Explorer · MIT License · Runs entirely in your browser; device data never leaves your machine.</p>
+</footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>
