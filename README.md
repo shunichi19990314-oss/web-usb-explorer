@@ -1,5 +1,8 @@
 # WebUSB Explorer
 
+[![CI](https://github.com/shunichi19990314-oss/web-usb-explorer/actions/workflows/ci.yml/badge.svg)](https://github.com/shunichi19990314-oss/web-usb-explorer/actions/workflows/ci.yml)
+
+
 Inspect USB devices, descriptors and endpoints — right in the browser, no install needed.
 
 **Live demo:** https://shunichi19990314-oss.github.io/web-usb-explorer/
